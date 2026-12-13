@@ -2,6 +2,8 @@
 
 An interactive React attachment composer. Pick documents, spread a stack of paper previews, link a record and reply inside a sample conversation. Built with TypeScript, Vite, Tailwind CSS, Motion and Phosphor icons.
 
+**Live demo:** [attach.seaworthystudio.design](https://attach.seaworthystudio.design)
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/preview-dark.png">
   <img alt="The composer with three claim documents stacked above a reply to the denials agent" src="docs/preview-light.png">

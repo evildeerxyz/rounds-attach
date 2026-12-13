@@ -1,4 +1,4 @@
-import { ArrowCounterClockwiseIcon, MonitorIcon, MoonIcon, SunIcon } from "@phosphor-icons/react";
+import { ArrowCounterClockwiseIcon, GithubLogoIcon, MonitorIcon, MoonIcon, SunIcon } from "@phosphor-icons/react";
 import { motion } from "motion/react";
 import { useState, useSyncExternalStore } from "react";
 import { Ic } from "./icons";
@@ -104,6 +104,16 @@ export function Appearance({
           className="transition-transform duration-300 group-hover:-rotate-45"
         />
       </button>
+      <a
+        href="https://github.com/evildeerxyz/rounds-attach"
+        target="_blank"
+        rel="noreferrer"
+        aria-label="View the code on GitHub"
+        title="View the code on GitHub"
+        className="m-btn group flex size-9 items-center justify-center rounded-[11px]"
+      >
+        <Ic icon={GithubLogoIcon} size={17} className="transition-transform duration-300 group-hover:scale-110" />
+      </a>
     </div>
   );
 }
