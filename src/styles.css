@@ -1,0 +1,275 @@
+@import "tailwindcss";
+.rd {
+  --paper: #ffffff;
+  --well: #f5f5f5;
+  --well-2: #ebebeb;
+  --hover: #f7f7f8;
+
+  --line: #f0f0f2;
+  --line-strong: #e7e7ea;
+  --fg: #111113;
+  --fg-2: #1f1f23;
+  --muted: #71717a;
+  --faint: #a1a1aa;
+  --icon: #71717a;
+
+  --primary: #559fdc;
+  --primary-ink: #317bb9;
+  --primary-tint: #edf4f7;
+  --primary-ring: #b9d5f1;
+
+  --primary-30: #cce2f5;
+
+  --c-red: #e5484d;
+  --c-red-ink: #b4232a;
+
+  --t-lime: #f1f9d5;
+  --t-lime-ink: #3b4c0a;
+
+  font-family: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+
+  font-weight: 500;
+  color: var(--fg);
+  letter-spacing: -0.006em;
+  -webkit-font-smoothing: antialiased;
+}
+
+.rd .tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.rd .m-btn {
+  background: linear-gradient(180deg, #ffffff 0%, #f7f7f7 100%);
+  color: var(--fg);
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.065),
+    0 1px 1px rgb(0 0 0 / 0.04);
+}
+.rd :is(button, a).m-btn:hover {
+  background: linear-gradient(180deg, #fbfbfb 0%, #f1f1f1 100%);
+}
+.rd .m-part:hover,
+.rd .m-part[data-on="true"] {
+  background: rgb(0 0 0 / 0.04);
+}
+.rd .m-part:active {
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.08);
+}
+.rd .m-track {
+  background: #f4f4f5;
+  box-shadow:
+    inset 0 1px 1px rgb(0 0 0 / 0.04),
+    inset 0 0 0 1px rgb(0 0 0 / 0.04);
+}
+.rd .m-thumb {
+  background: #ffffff;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.06),
+    0 1px 1px rgb(0 0 0 / 0.05);
+}
+
+.rd .m-field {
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  transition: box-shadow 0.15s;
+}
+.rd .m-field:focus-within {
+  box-shadow:
+    inset 0 0 0 1px var(--primary),
+    0 0 0 3px var(--primary-ring);
+}
+
+.rd .m-menu {
+  background: var(--paper);
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.065),
+    0 2px 4px rgb(0 0 0 / 0.04),
+    0 16px 36px -12px rgb(0 0 0 / 0.16);
+}
+
+.rd .m-primary {
+  background:
+    radial-gradient(120% 160% at 12% -30%, rgb(255 255 255 / 0.42) 0%, rgb(255 255 255 / 0) 55%),
+    radial-gradient(70% 140% at 100% 130%, rgb(207 235 115 / 0.5) 0%, rgb(207 235 115 / 0) 65%),
+    linear-gradient(150deg, #8cc7f3 0%, #64a7df 34%, #559fdc 62%, #317bb9 100%);
+  background-blend-mode: normal, screen, normal;
+  color: #fff;
+  text-shadow: 0 1px 1.5px rgb(18 68 130 / 0.4);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    inset 0 -2px 4px rgb(255 255 255 / 0.2),
+    inset 0 0 0 1px rgb(255 255 255 / 0.16),
+    0 0 0 1px #317bb9,
+    0 1px 2px rgb(18 68 130 / 0.3),
+    0 6px 14px -6px rgb(18 68 130 / 0.5);
+}
+
+.rd :is(.m-btn, .m-primary, .m-thumb):not(.no-stitch) {
+  outline: 1px dashed rgb(0 0 0 / 0.09);
+  outline-offset: -3px;
+}
+.rd .m-primary:not(.no-stitch) {
+  outline-color: rgb(255 255 255 / 0.42);
+}
+.rd[data-theme="dark"] :is(.m-btn, .m-thumb):not(.no-stitch) {
+  outline-color: rgb(255 255 255 / 0.1);
+}
+.rd[data-theme="dark"] .m-primary:not(.no-stitch) {
+  outline-color: rgb(255 255 255 / 0.38);
+}
+.rd :is(button, a):is(.m-primary):hover {
+  filter: brightness(1.06);
+}
+.rd :is(.m-btn, .m-primary) {
+  transition:
+    filter 0.15s,
+    transform 0.12s,
+    background 0.15s;
+}
+.rd :is(button, a):is(.m-btn, .m-primary):active {
+  transform: scale(0.985);
+}
+
+.rd[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #161618;
+  --well: #1d1d20;
+  --well-2: #242428;
+  --hover: #1b1b1e;
+  --line: #222226;
+  --line-strong: #2b2b30;
+  --fg: #f4f4f5;
+  --fg-2: #e4e4e7;
+  --muted: #a1a1aa;
+  --faint: #71717a;
+  --icon: #a1a1aa;
+  --primary-ink: #b9d5f1;
+  --primary-tint: rgb(85 159 220 / 0.14);
+  --primary-ring: rgb(85 159 220 / 0.35);
+
+  --c-red-ink: var(--c-red);
+  --primary-30: rgb(85 159 220 / 0.14);
+  --c-red: #f4797d;
+  --t-lime: rgb(207 235 115 / 0.16);
+  --t-lime-ink: #dcf08f;
+}
+.rd[data-theme="dark"] .m-btn {
+  background: linear-gradient(180deg, #232327 0%, #1c1c1f 100%);
+  color: var(--fg);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.06),
+    inset 0 0 0 1px rgb(255 255 255 / 0.08),
+    0 1px 2px rgb(0 0 0 / 0.5);
+}
+.rd[data-theme="dark"] :is(button, a).m-btn:hover {
+  background: linear-gradient(180deg, #2a2a2f 0%, #222226 100%);
+}
+.rd[data-theme="dark"] .m-part:hover,
+.rd[data-theme="dark"] .m-part[data-on="true"] {
+  background: rgb(255 255 255 / 0.05);
+}
+.rd[data-theme="dark"] .m-part:active {
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.5);
+}
+.rd[data-theme="dark"] .m-track {
+  background: #0e0e10;
+  box-shadow:
+    inset 0 1px 1px rgb(0 0 0 / 0.4),
+    inset 0 0 0 1px rgb(255 255 255 / 0.05);
+}
+.rd[data-theme="dark"] .m-thumb {
+  background: linear-gradient(180deg, #2e2e33 0%, #26262a 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.08),
+    0 0 0 1px rgb(0 0 0 / 0.5),
+    0 1px 2px rgb(0 0 0 / 0.5);
+}
+.rd[data-theme="dark"] .m-field {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+}
+.rd[data-theme="dark"] .m-menu {
+  background: #1b1b1e;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.06),
+    0 0 0 1px rgb(255 255 255 / 0.07),
+    0 18px 40px -12px rgb(0 0 0 / 0.75);
+}
+.rd[data-theme="dark"] .m-primary {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.45),
+    inset 0 -2px 4px rgb(255 255 255 / 0.16),
+    inset 0 0 0 1px rgb(255 255 255 / 0.14),
+    0 0 0 1px #317bb9,
+    0 1px 2px rgb(0 0 0 / 0.5),
+    0 6px 16px -6px rgb(49 123 185 / 0.45);
+}
+
+.rd :is(button, a, label[for], [role="button"]):not(:disabled) {
+  cursor: pointer;
+}
+
+.rd :is(button, a):focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--primary) 55%, transparent);
+  outline-offset: 2px;
+}
+.rd input,
+.rd textarea {
+  outline: none;
+  background: transparent;
+}
+.rd :is(input, textarea)::placeholder {
+  color: var(--faint);
+}
+
+.rd .scroll-quiet {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+.rd .scroll-quiet:hover {
+  scrollbar-color: rgb(0 0 0 / 0.15) transparent;
+}
+
+.rd-desktop-notice {
+  display: none;
+}
+@media (max-width: 899px), (max-width: 1099px) and (pointer: coarse) {
+  .rd-desktop-notice {
+    display: flex;
+    align-items: center;
+    position: fixed;
+    inset: 0;
+    background: var(--paper);
+    overflow: auto;
+    z-index: 300;
+  }
+  body:has(.rd-desktop-notice) {
+    overflow: hidden;
+  }
+  .rd-desktop-notice ~ * {
+    visibility: hidden;
+  }
+}
+.rd-appearance {
+  transition:
+    background-color 220ms ease,
+    color 180ms ease;
+}
+.rd button:not(:disabled) {
+  cursor: pointer;
+}
+.rd button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.rd button:disabled {
+  cursor: default;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rd *,
+  .rd,
+  .rd *::before,
+  .rd *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
