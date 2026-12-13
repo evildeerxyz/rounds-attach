@@ -77,7 +77,7 @@ function SmallMenu({ title, width, children }: { title: string; width: number; c
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: 8, scale: 0.97 }}
       transition={SPRING}
-      style={{ transformOrigin: "bottom left", width }}
+      style={{ transformOrigin: "bottom left", width, maxWidth: "calc(100vw - 24px)" }}
       className="m-menu absolute bottom-full left-0 z-30 mb-2.5 overflow-hidden rounded-[16px] p-1"
     >
       <div className="flex h-8 items-center px-2.5 text-[12px] text-[var(--muted)]">{title}</div>

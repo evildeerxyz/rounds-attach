@@ -12,7 +12,7 @@ import {
 } from "@phosphor-icons/react";
 
 import { AnimatePresence, motion } from "motion/react";
-import { useRef, useState, type ReactNode } from "react";
+import { useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 
 import { Ic } from "./icons";
 import { ConnLogo } from "./brand";
@@ -210,7 +210,7 @@ export function LinkCard({
       initial={fresh ? { opacity: 0, x: -18, scale: 0.94 } : false}
       animate={{ opacity: 1, x: 0, scale: 1 }}
       transition={BOUNCY}
-      className="group relative flex h-[54px] w-[316px] shrink-0 items-center gap-3 rounded-[12px] bg-[var(--paper)] pl-2.5 pr-3 shadow-[0_0_0_1px_var(--line-strong),0_1px_2px_rgb(0_0_0/0.05)]"
+      className="group relative flex h-[54px] w-full max-w-[316px] shrink-0 items-center gap-3 rounded-[12px] bg-[var(--paper)] pl-2.5 pr-3 shadow-[0_0_0_1px_var(--line-strong),0_1px_2px_rgb(0_0_0/0.05)]"
     >
       <span className="relative shrink-0">
         <span className="flex size-9 items-center justify-center rounded-[10px] bg-[var(--primary-30)] text-[var(--primary-ink)]">
@@ -255,6 +255,13 @@ export function LinkCard({
 
 /* ---------- reading a page big ---------- */
 
+const PHONE = "(max-width: 639px)";
+function phone(listener: () => void) {
+  const m = matchMedia(PHONE);
+  m.addEventListener("change", listener);
+  return () => m.removeEventListener("change", listener);
+}
+
 export function Reader({
   f,
   onClose,
@@ -264,12 +271,13 @@ export function Reader({
   onClose: () => void;
   onRemove: () => void;
 }) {
+  const small = useSyncExternalStore(phone, () => matchMedia(PHONE).matches, () => false);
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-label={f.name}
-      className="fixed inset-0 z-40 flex items-center justify-center gap-9 p-8"
+      className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-6 overflow-y-auto p-5 sm:flex-row sm:gap-9 sm:p-8"
     >
       <motion.button
         type="button"
@@ -287,13 +295,13 @@ export function Reader({
         transition={BOUNCY}
         className={`relative rounded-[6px] ${PAGE_SHADOW}`}
       >
-        <PaperPage p={f} w={300} />
+        <PaperPage p={f} w={small ? 236 : 300} />
       </motion.div>
       <motion.div
         initial={{ opacity: 0, x: -10 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ ...SPRING, delay: 0.12 }}
-        className="relative w-[220px] break-words"
+        className="relative w-[236px] break-words sm:w-[220px]"
       >
         <div className="text-[15px] font-semibold leading-[20px] text-[var(--fg)]">{bare(f.name)}</div>
         <div className="mt-1 text-[13px] text-[var(--muted)]">{f.meta}</div>

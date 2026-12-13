@@ -228,26 +228,6 @@
   scrollbar-color: rgb(0 0 0 / 0.15) transparent;
 }
 
-.rd-desktop-notice {
-  display: none;
-}
-@media (max-width: 899px), (max-width: 1099px) and (pointer: coarse) {
-  .rd-desktop-notice {
-    display: flex;
-    align-items: center;
-    position: fixed;
-    inset: 0;
-    background: var(--paper);
-    overflow: auto;
-    z-index: 300;
-  }
-  body:has(.rd-desktop-notice) {
-    overflow: hidden;
-  }
-  .rd-desktop-notice ~ * {
-    visibility: hidden;
-  }
-}
 .rd-appearance {
   transition:
     background-color 220ms ease,

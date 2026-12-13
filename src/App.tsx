@@ -1,7 +1,6 @@
 import { FileXIcon } from "@phosphor-icons/react";
 import { AnimatePresence, LayoutGroup, MotionConfig, motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { DesktopNotice } from "./DesktopNotice";
 import { Appearance, useAppearance } from "./Appearance";
 import { AppTile } from "./brand";
 import type { ReactNode } from "react";
@@ -23,7 +22,6 @@ export function App() {
   const [session, reset] = useState(0);
   return (
     <MotionConfig reducedMotion="user">
-      <DesktopNotice theme={theme} />
       <div className="rd rd-appearance min-h-screen bg-[var(--paper)]" data-theme={theme}>
         <Appearance mode={mode} change={change} reset={() => reset((n) => n + 1)} />
         <Thread key={session} />
@@ -76,7 +74,7 @@ function Thread() {
       <div
         role="log"
         aria-label="Conversation"
-        className="mx-auto flex w-full max-w-[720px] flex-col gap-6 px-6 pt-[max(84px,14vh)]"
+        className="mx-auto flex w-full max-w-[720px] flex-col gap-6 px-4 pt-[max(76px,12vh)] sm:px-6 sm:pt-[max(84px,14vh)]"
       >
         <Said face={<AgentFace />} who="Denials agent" when="8:56 AM">
           <p className="mt-1 text-[13.5px] leading-[1.6] text-[var(--fg-2)]">
@@ -124,13 +122,13 @@ function Thread() {
             </motion.div>
           )}
         </AnimatePresence>
-        <div ref={bottom} className="h-[226px]" />
+        <div ref={bottom} className="h-[250px] sm:h-[226px]" />
       </div>
 
       {/* the thread fades out under the reply */}
       <div className="pointer-events-none fixed inset-x-0 bottom-0 z-10 h-[200px] bg-[linear-gradient(to_top,var(--paper)_55%,transparent)]" />
 
-      <div className="fixed inset-x-0 bottom-0 z-20 flex justify-center px-6 pb-8">
+      <div className="fixed inset-x-0 bottom-0 z-20 flex justify-center px-3 pb-[max(12px,env(safe-area-inset-bottom))] sm:px-6 sm:pb-8">
         <div className="w-full max-w-[720px]">
           <Composer
             to="Denials agent"

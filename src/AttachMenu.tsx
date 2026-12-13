@@ -170,7 +170,7 @@ export function AttachMenu({
       exit={{ opacity: 0, y: 8, scale: 0.97 }}
       transition={SPRING}
       style={{ transformOrigin: "bottom left", borderRadius: 14 }}
-      className="m-menu absolute bottom-full left-0 z-30 mb-2.5 w-[360px] overflow-hidden p-1"
+      className="m-menu absolute bottom-full left-0 z-30 mb-2.5 w-[min(360px,calc(100vw-24px))] overflow-hidden p-1"
     >
       <input
         ref={input}

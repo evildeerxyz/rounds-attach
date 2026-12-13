@@ -68,7 +68,7 @@ export function Appearance({
   reset: () => void;
 }) {
   return (
-    <div data-keep-open className="fixed top-5 right-5 z-30 flex items-center gap-2.5">
+    <div data-keep-open className="fixed top-3 right-3 z-30 flex items-center gap-2 sm:top-5 sm:right-5 sm:gap-2.5">
       <div role="group" aria-label="Appearance" className="m-track flex gap-0.5 rounded-[13px] p-1">
         {modes.map((item) => (
           <button

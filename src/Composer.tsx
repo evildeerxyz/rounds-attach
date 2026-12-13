@@ -378,7 +378,7 @@ export function Composer({
             className="block max-h-[120px] min-h-[46px] w-full overflow-y-auto whitespace-pre-wrap break-words px-3.5 pb-1.5 pt-3 text-[13.5px] leading-[22px] text-[var(--fg)] outline-none"
           />
         </div>
-        <div className="flex items-center gap-1 p-1.5">
+        <div className="flex flex-wrap items-center gap-1 p-1.5">
           <Tool
             icon={PaperclipIcon}
             label="Attach files"
@@ -410,10 +410,11 @@ export function Composer({
             on={menu === "saved"}
             onClick={() => setMenu(menu === "saved" ? null : "saved")}
           />
-          <span className="mx-1.5 h-4 w-px bg-[var(--line-strong)]" />
-          {/* what this reply is about, and when it's due */}
+          <span className="mx-1.5 hidden h-4 w-px bg-[var(--line-strong)] sm:block" />
+          {/* what this reply is about, and when it's due; on a phone they sit on their own line above the tools */}
+          <span className="order-first flex min-w-0 basis-full items-center gap-1.5 px-1 pb-1.5 sm:order-none sm:basis-auto sm:p-0">
           {about && (
-            <span className="flex h-7 min-w-0 items-center gap-1.5 rounded-[8px] bg-[var(--well)] pl-1 pr-2 text-[12px]">
+            <span className="flex h-7 min-w-0 items-center gap-1.5 whitespace-nowrap rounded-[8px] bg-[var(--well)] pl-1 pr-2 text-[12px]">
               <span className="flex size-5 shrink-0 items-center justify-center rounded-[6px] bg-[var(--primary-30)] text-[var(--primary-ink)]">
                 <Ic icon={about.icon} size={11} />
               </span>
@@ -426,6 +427,7 @@ export function Composer({
               Due {due}
             </span>
           )}
+          </span>
           <span className="ml-auto hidden pr-2 text-[12px] text-[var(--faint)] sm:block">
             <span className="rounded-[5px] bg-[var(--well)] px-1.5 py-0.5 text-[11px] font-semibold text-[var(--muted)]">
               ↵
@@ -438,7 +440,7 @@ export function Composer({
             disabled={!ready}
             aria-label="Send"
             whileTap={{ scale: 0.9 }}
-            className="m-primary flex size-8 shrink-0 items-center justify-center rounded-[9px] transition-opacity disabled:opacity-45"
+            className="m-primary ml-auto flex size-8 shrink-0 items-center justify-center rounded-[9px] transition-opacity disabled:opacity-45 sm:ml-0"
           >
             <Ic icon={PaperPlaneRightIcon} size={14} />
           </motion.button>
