@@ -1,4 +1,4 @@
-import { ArrowCounterClockwiseIcon, GithubLogoIcon, MonitorIcon, MoonIcon, SunIcon } from "@phosphor-icons/react";
+import { MonitorIcon, MoonIcon, SunIcon } from "@phosphor-icons/react";
 import { motion } from "motion/react";
 import { useState, useSyncExternalStore } from "react";
 import { Ic } from "./icons";
@@ -8,7 +8,7 @@ const modes = [
   { id: "system", label: "System", icon: MonitorIcon },
   { id: "dark", label: "Dark", icon: MoonIcon },
 ] as const;
-type Mode = (typeof modes)[number]["id"];
+export type Mode = (typeof modes)[number]["id"];
 const storageKey = "rounds-attach-appearance";
 
 const darkQuery = "(prefers-color-scheme: dark)";
@@ -58,18 +58,14 @@ export function useAppearance() {
   return { mode, theme, change };
 }
 
-export function Appearance({
-  mode,
-  change,
-  reset,
-}: {
-  mode: Mode;
-  change: (mode: Mode) => void;
-  reset: () => void;
-}) {
+/** Light, System or Dark: a track on a wide screen, one button that steps through them on a phone. */
+export function ThemeSwitch({ mode, change }: { mode: Mode; change: (mode: Mode) => void }) {
+  const at = modes.findIndex((m) => m.id === mode);
+  const next = modes[(at + 1) % modes.length];
+  const now = modes[at];
   return (
-    <div data-keep-open className="fixed top-3 right-3 z-30 flex items-center gap-2 sm:top-5 sm:right-5 sm:gap-2.5">
-      <div role="group" aria-label="Appearance" className="m-track flex gap-0.5 rounded-[13px] p-1">
+    <>
+      <div role="group" aria-label="Appearance" className="m-track hidden gap-0.5 rounded-[12px] p-1 sm:flex">
         {modes.map((item) => (
           <button
             type="button"
@@ -78,42 +74,28 @@ export function Appearance({
             title={item.label}
             aria-pressed={mode === item.id}
             aria-label={item.label}
-            className={`relative flex h-8 w-9 items-center justify-center rounded-[9px] transition-colors ${mode === item.id ? "text-[var(--fg)]" : "text-[var(--muted)] hover:text-[var(--fg)]"}`}
+            className={`relative flex h-7 w-8 items-center justify-center rounded-[8px] transition-colors ${mode === item.id ? "text-[var(--fg)]" : "text-[var(--muted)] hover:text-[var(--fg)]"}`}
           >
             {mode === item.id && (
               <motion.span
                 layoutId="appearance"
-                className="m-thumb no-stitch absolute inset-0 rounded-[9px]"
+                className="m-thumb absolute inset-0 rounded-[8px]"
                 transition={{ type: "spring", stiffness: 440, damping: 34 }}
               />
             )}
-            <Ic icon={item.icon} className="relative" size={16} />
+            <Ic icon={item.icon} className="relative" size={15} />
           </button>
         ))}
       </div>
       <button
         type="button"
-        aria-label="Start over"
-        title="Start over"
-        onClick={reset}
-        className="m-btn group flex size-9 items-center justify-center rounded-[11px]"
+        onClick={() => change(next.id)}
+        aria-label={`Appearance: ${now.label}. Switch to ${next.label}`}
+        title={`Switch to ${next.label}`}
+        className="m-btn flex size-9 items-center justify-center rounded-[10px] sm:hidden"
       >
-        <Ic
-          icon={ArrowCounterClockwiseIcon}
-          size={16}
-          className="transition-transform duration-300 group-hover:-rotate-45"
-        />
+        <Ic icon={now.icon} size={16} />
       </button>
-      <a
-        href="https://github.com/evildeerxyz/rounds-attach"
-        target="_blank"
-        rel="noreferrer"
-        aria-label="View the code on GitHub"
-        title="View the code on GitHub"
-        className="m-btn group flex size-9 items-center justify-center rounded-[11px]"
-      >
-        <Ic icon={GithubLogoIcon} size={17} className="transition-transform duration-300 group-hover:scale-110" />
-      </a>
-    </div>
+    </>
   );
 }

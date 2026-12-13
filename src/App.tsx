@@ -1,7 +1,9 @@
 import { FileXIcon } from "@phosphor-icons/react";
 import { AnimatePresence, LayoutGroup, MotionConfig, motion, useReducedMotion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
-import { Appearance, useAppearance } from "./Appearance";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useAppearance } from "./Appearance";
+import { Header, type View } from "./Header";
+import { Docs } from "./Docs";
 import { AppTile } from "./brand";
 import type { ReactNode } from "react";
 import { Composer } from "./Composer";
@@ -17,14 +19,29 @@ function AgentFace({ size = 36 }: { size?: number }) {
 
 type Sent = { id: string; who: "me" | "agent"; text: string; files: Attachment[] };
 
+// the docs live at #docs, so the page works from any static host without server routes
+function onHash(listener: () => void) {
+  window.addEventListener("hashchange", listener);
+  return () => window.removeEventListener("hashchange", listener);
+}
+const viewOf = (): View => (location.hash.startsWith("#docs") ? "docs" : "demo");
+
 export function App() {
   const { theme, mode, change } = useAppearance();
   const [session, reset] = useState(0);
+  const view = useSyncExternalStore(onHash, viewOf, (): View => "demo");
+  const go = (next: View) => {
+    if (next === view) return;
+    if (next === "docs") location.hash = "docs";
+    else history.pushState(null, "", location.pathname + location.search);
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+    window.scrollTo({ top: 0 });
+  };
   return (
     <MotionConfig reducedMotion="user">
       <div className="rd rd-appearance min-h-screen bg-[var(--paper)]" data-theme={theme}>
-        <Appearance mode={mode} change={change} reset={() => reset((n) => n + 1)} />
-        <Thread key={session} />
+        <Header view={view} go={go} mode={mode} change={change} reset={() => reset((n) => n + 1)} />
+        {view === "docs" ? <Docs /> : <Thread key={session} />}
       </div>
     </MotionConfig>
   );

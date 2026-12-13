@@ -1,0 +1,21 @@
+# Rounds Attach
+
+> A React reply box where attachments are drawn as paper. Open source (MIT). React 19, Tailwind CSS v4, Motion.
+
+- Demo: https://attach.seaworthystudio.design
+- Docs: https://attach.seaworthystudio.design/#docs
+- Code: https://github.com/evildeerxyz/rounds-attach
+- Instructions for coding agents: https://github.com/evildeerxyz/rounds-attach/blob/main/AGENTS.md
+
+## Add it to an app
+
+1. git clone https://github.com/evildeerxyz/rounds-attach.git
+2. Copy src/ into one folder in the app, except main.tsx, App.tsx, Appearance.tsx, Header.tsx and Docs.tsx. Keep src/logos.
+3. npm install motion @phosphor-icons/react boring-avatars @fontsource-variable/geist
+4. Import the copied styles.css once (delete its first line, @import "tailwindcss", if the app already imports Tailwind) and import @fontsource-variable/geist once.
+5. Render <Composer to="…" onSend={({ text, files }) => …} /> inside <div className="rd" data-theme="light|dark">.
+
+Optional props: claim ({ label, id, who?, files }), systems (Record<string, Pick[]>), about ({ id, who?, icon }), due (string).
+Uploads are simulated; files passed to onSend are descriptors. The logos in src/logos are not covered by the MIT license.
+
+Made by @hey_emmah (https://x.com/hey_emmah).

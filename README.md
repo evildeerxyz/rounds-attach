@@ -2,7 +2,7 @@
 
 An interactive React attachment composer. Pick documents, spread a stack of paper previews, link a record and reply inside a sample conversation. Built with TypeScript, Vite, Tailwind CSS, Motion and Phosphor icons.
 
-**Live demo:** [attach.seaworthystudio.design](https://attach.seaworthystudio.design)
+**Live demo:** [attach.seaworthystudio.design](https://attach.seaworthystudio.design) · **Docs:** [attach.seaworthystudio.design/#docs](https://attach.seaworthystudio.design/#docs) · Made by [@hey_emmah](https://x.com/hey_emmah)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/preview-dark.png">
@@ -20,7 +20,7 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. A desktop browser with a mouse or trackpad gives the best experience. On a phone, use Copy link to move to a larger screen or continue in the browser.
+Open the local URL printed by Vite. It works with a mouse, a trackpad or touch.
 
 ## Try it
 
@@ -30,6 +30,26 @@ Open the local URL printed by Vite. A desktop browser with a mouse or trackpad g
 - Choose Light, System or Dark. Start over resets the conversation. Motion follows your operating system’s reduced motion setting.
 
 The conversation, file transfers, system searches and replies are simulated locally. Local files produce illustrative previews from their metadata. The app does not read their contents, upload documents or send messages to a service. Use sample data. Refreshing clears the conversation. Only the appearance preference persists.
+
+## Use it with a coding agent
+
+Give Claude Code, Codex, Cursor or any other coding agent this prompt from your project:
+
+```text
+Add Rounds Attach to this app.
+
+1. Clone https://github.com/evildeerxyz/rounds-attach into a temporary folder and read its AGENTS.md.
+2. Copy the component files it lists into our components folder.
+3. Install the packages it lists and load its styles.css once.
+4. Render <Composer /> where we reply to messages, and send its text
+   and files through our existing send function.
+
+Keep its look as it is.
+```
+
+[AGENTS.md](AGENTS.md) has the steps, props and caveats agents need. If you open this repo itself in Claude Code, its
+`CLAUDE.md` points to the same file. Agents that read the web can use
+[llms.txt](https://attach.seaworthystudio.design/llms.txt).
 
 ## Reuse the composer
 
@@ -52,7 +72,7 @@ export function Example() {
 }
 ```
 
-See `src/App.tsx` for the thread, theme and reset logic. `Composer.tsx` owns the draft and dispatches `onSend`. `AttachMenu.tsx` and `Tools.tsx` provide pickers. `Attachments.tsx` handles gestures and the reader, with sheet artwork in `PaperPage.tsx`. Replace the fixtures in `files.ts` and `sources.ts` to change the examples. The callback receives attachment descriptors. A real upload flow would also need to retain the original files and replace the simulated progress.
+Copy `src/` without the demo site's files (`main.tsx`, `App.tsx`, `Appearance.tsx`, `Header.tsx`, `Docs.tsx`) and install `motion`, `@phosphor-icons/react`, `boring-avatars` and `@fontsource-variable/geist`. See `src/App.tsx` for the thread, theme and reset logic. `Composer.tsx` owns the draft and dispatches `onSend`. `AttachMenu.tsx` and `Tools.tsx` provide pickers. `Attachments.tsx` handles gestures and the reader, with sheet artwork in `PaperPage.tsx`. Replace the fixtures in `files.ts` and `sources.ts` to change the examples. The callback receives attachment descriptors. A real upload flow would also need to retain the original files and replace the simulated progress.
 
 ## Build and preview
 
